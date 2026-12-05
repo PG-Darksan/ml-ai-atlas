@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML &amp; AI アトラス — 機械学習手法・最新画像識別OSSベンチマーク・GPT/Gemini/Claude歴史と性能比較</title>
+  <meta
+    name="description"
+    content="教師あり/教師なし/自己教師あり/強化学習などの機械学習手法、EVA-02・DINOv3・SigLIP 2・RF-DETR・YOLO26など最新画像識別OSSモデルのテスト結果、そしてGPT・Gemini・Claude・Llama/Muse・DeepSeekなど有名AIプロバイダーの歴史と性能比較をインタラクティブに探索できる総合リファレンス。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ML &amp; AI アトラス — 機械学習手法・画像識別OSS・主要AIモデル比較" />
+  <meta
+    property="og:description"
+    content="機械学習18手法の体系＆実験ラボ、ImageNet-1k / DINOv3 / SigLIP 2 / MS COCO のOSS画像モデル検証結果、GPT-6.2 / Gemini 4 / Claude 5.x までの歴史と性能・コスト比較を1ページで。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/ml-ai-atlas/" />
+  <link rel="canonical" href="https://pg-darksan.github.io/ml-ai-atlas/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="ML & AI アトラス トップへ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 17 9 11 13 15 21 7"></polyline>
+            <polyline points="16 7 21 7 21 12"></polyline>
+          </svg>
+        </span>
+        <span class="brand-text-group">
+          <span class="brand-title">ML &amp; AI アトラス</span>
+          <span class="brand-sub">Benchmark &amp; Almanac · 2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="主要セクション">
+        <a class="nav-link" href="#ml-methods">機械学習手法</a>
+        <a class="nav-link" href="#vision-oss">画像識別 OSS</a>
+        <a class="nav-link" href="#provider-history">AIプロバイダー史</a>
+        <a class="nav-link" href="#llm-compare">LLM性能・価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <span class="visitor-chip-dot" id="header-visitor-dot" aria-hidden="true"></span>
+          <span>来客</span>
+          <span class="visitor-chip-val mono" id="header-visitor-count">-----</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内を横断検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>検索</span>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="カラーテーマ切替">
+          <span id="theme-toggle-label">ダーク</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          メニュー
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">Machine Learning · Computer Vision · Frontier LLMs</div>
+          <h1 class="hero-title">機械学習の体系、最新画像OSS検証、主要AIプロバイダーの進化と性能を一望する。</h1>
+          <p class="hero-lead">
+            古典的な教師あり・教師なし学習から自己教師あり表現・RLVR 強化学習までを触って理解し、
+            ImageNet-1k・DINOv3・SigLIP 2・RF-DETR / YOLO26 の実測テスト結果、さらに OpenAI・Google・Anthropic・Meta・DeepSeek・Qwen・Mistral・xAI の歴史と最新ベンチマーク・APIコストを横断比較できる技術アルマナックです。
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#vision-oss">画像識別 OSS 結果を見る ↓</a>
+            <a class="btn btn-secondary" href="#llm-compare">GPT・Gemini・Claude 性能比較</a>
+            <a class="btn btn-secondary" href="#ml-methods">機械学習ラボで実験</a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div class="hero-metric">
+              <span class="hero-metric-num">18</span>
+              <span class="hero-metric-label">機械学習・深層学習手法</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">39</span>
+              <span class="hero-metric-label">画像識別・検出 OSS モデル</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">8社 / 29件</span>
+              <span class="hero-metric-label">主要プロバイダー歴史年表</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">2026.12</span>
+              <span class="hero-metric-label">最新ベンチマーク基準月</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Almanac Snapshot Card -->
+        <aside class="hero-almanac" aria-label="2026年12月時点の主要ベンチマークハイライト">
+          <div class="almanac-head">
+            <span class="almanac-head-title">BENCHMARK SNAPSHOT</span>
+            <span class="almanac-date">2026年12月時点</span>
+          </div>
+          <div class="almanac-list">
+            <div class="almanac-row">
+              <span class="almanac-cat">OSS 画像分類 (ImageNet-1k Top-1)</span>
+              <span class="almanac-model">EVA-02-L (BAAI · 304M · MIT)</span>
+              <span class="almanac-note">軽量モバイル最効率は MobileNetV4-Hybrid-L (87.0% / 37.7M)</span>
+              <div class="almanac-score">
+                <span class="almanac-score-val">90.06%</span>
+                <span class="almanac-score-unit">Top-1 Acc</span>
+              </div>
+            </div>
+
+            <div class="almanac-row">
+              <span class="almanac-cat">自己教師あり &amp; ゼロショット視覚基盤</span>
+              <span class="almanac-model">DINOv3 ViT-B/16 &amp; SigLIP 2 ViT-g</span>
+              <span class="almanac-note">凍結線形プローブ 85.1% / 学習なしゼロショット 85.0%</span>
+              <div class="almanac-score">
+                <span class="almanac-score-val">85.1%</span>
+                <span class="almanac-score-unit">Label-Free</span>
+              </div>
+            </div>
+
+            <div class="almanac-row">
+              <span class="almanac-cat">リアルタイム物体検出 (MS COCO)</span>
+              <span class="almanac-model">RF-DETR-2XL / YOLO26x</span>
+              <span class="almanac-note">GPU 精度首位 60.1 AP (17.2ms) · エッジ最速 YOLO26n (1.7ms)</span>
+              <div class="almanac-score">
+                <span class="almanac-score-val">60.1</span>
+                <span class="almanac-score-unit">COCO AP</span>
+              </div>
+            </div>
+
+            <div class="almanac-row">
+              <span class="almanac-cat">フロンティア LLM 総合 (BenchLM)</span>
+              <span class="almanac-model">Claude Fable 5.2 / Gemini 4 Neon / GPT-6.2 Astra</span>
+              <span class="almanac-note">上位3モデルが 91.4〜93.2 で肉薄 · OW首位級 DeepSeek V4.1 ($0.30)</span>
+              <div class="almanac-score">
+                <span class="almanac-score-val">93.2</span>
+                <span class="almanac-score-unit">BenchAlign</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 01: 機械学習の様々な手法 & インタラクティブ実験ラボ
+         ==================================================================== -->
+    <section class="section" id="ml-methods">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="section-index">01 · Machine Learning Taxonomy &amp; Lab</div>
+            <h2 class="section-title">機械学習の様々な手法とインタラクティブ実験ラボ</h2>
+            <p class="section-desc">
+              表形式データの勾配ブースティングから、自己教師あり視覚学習（DINOv3 / SigLIP 2）、Transformer / MoE、推論強化学習（RLVR / GRPO）まで全18手法を体系化。各カードをクリックすると強み・弱み・実務適用例を確認できます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Use-Case Recommender -->
+        <div class="usecase-bar" aria-label="目的別・機械学習手法ナビゲーター">
+          <div class="usecase-bar-top">
+            <span class="usecase-label">目的から最適な手法を探す：</span>
+            <div class="chip-bar" id="usecase-chips"></div>
+          </div>
+          <div class="usecase-result" id="usecase-output"></div>
+        </div>
+
+        <!-- Category Filters & Search -->
+        <div class="toolbar">
+          <div class="chip-bar" id="ml-category-chips" role="group" aria-label="学習パラダイム絞り込み"></div>
+          <div class="toolbar-controls">
+            <span style="font-size:0.82rem;color:var(--text-muted);" id="ml-count-label">18 手法を表示中</span>
+            <label class="sr-only" for="ml-search-input">機械学習手法を検索</label>
+            <input
+              class="input-field"
+              id="ml-search-input"
+              type="search"
+              placeholder="手法を検索（例：GBDT、DINOv3、GRPO、MoE…）"
+              style="width:260px;"
+            />
+          </div>
+        </div>
+
+        <div class="ml-grid" id="ml-methods-grid"></div>
+
+        <!-- Interactive ML Playgrounds -->
+        <div class="lab-grid">
+          <!-- Playground 1: Decision Boundary -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">実験ラボ A：分類アルゴリズムの決定境界シミュレーター</h3>
+                <p class="panel-subtitle">データ分布と手法・ハイパーパラメータを変えて、線形と非線形モデルの違いを体感できます。</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="lab-regen-btn">データ再生成</button>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="lab-boundary-canvas" width="520" height="290" aria-label="決定境界シミュレーション"></canvas>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-block">
+                <label class="control-label" for="lab-dataset-select">データ分布</label>
+                <select class="select-field" id="lab-dataset-select">
+                  <option value="moons">二日月（非線形 Moons）</option>
+                  <option value="circles">同心円（Circles）</option>
+                  <option value="xor">XOR パターン</option>
+                  <option value="linear">線形分離（ガウス2群）</option>
+                </select>
+              </div>
+              <div class="control-block">
+                <label class="control-label" for="lab-model-select">分類アルゴリズム</label>
+                <select class="select-field" id="lab-model-select">
+                  <option value="rbf">RBF カーネル（非線形 SVM 風）</option>
+                  <option value="knn">k-NN（k近傍法）</option>
+                  <option value="tree">決定木（軸平行分割）</option>
+                  <option value="linear">ロジスティック回帰（線形）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-block" style="margin-top:12px;">
+              <div class="control-label">
+                <label for="lab-param-slider" id="lab-param-label">RBF 帯域幅 (γ)</label>
+                <span class="mono" id="lab-param-val">γ = 12.5</span>
+              </div>
+              <input type="range" id="lab-param-slider" min="1" max="10" step="1" value="5" />
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-cell">
+                <div class="stat-cell-label">データ正答率</div>
+                <div class="stat-cell-value" id="lab-acc-val">95.8%</div>
+              </div>
+              <div class="stat-cell" style="grid-column: span 2;">
+                <div class="stat-cell-label">挙動のポイント</div>
+                <div style="font-size:0.79rem;color:var(--text-secondary);margin-top:2px;" id="lab-boundary-note"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playground 2: Bias-Variance & Regularization -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">実験ラボ B：過学習と正則化（バイアス・バリアンス）</h3>
+                <p class="panel-subtitle">多項式次数を上げると訓練誤差は下がる一方、テスト誤差が悪化。L2 正則化 (λ) で過学習を抑える効果を可視化します。</p>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="lab-overfit-canvas" width="520" height="290" aria-label="過学習と正則化シミュレーション"></canvas>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-block">
+                <div class="control-label">
+                  <label for="lab-deg-slider">モデルの複雑さ（多項式次数）</label>
+                  <span class="mono" id="lab-deg-val">4 次</span>
+                </div>
+                <input type="range" id="lab-deg-slider" min="1" max="11" step="1" value="4" />
+              </div>
+              <div class="control-block">
+                <div class="control-label">
+                  <label for="lab-reg-slider">L2 正則化強度 (λ)</label>
+                  <span class="mono" id="lab-reg-val">1.0e-3</span>
+                </div>
+                <input type="range" id="lab-reg-slider" min="-6" max="0" step="0.5" value="-3" />
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-cell">
+                <div class="stat-cell-label">訓練 RMSE</div>
+                <div class="stat-cell-value" id="lab-train-rmse">0.195</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-label">未知テスト RMSE</div>
+                <div class="stat-cell-value" id="lab-test-rmse">0.238</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-label">汎化状態</div>
+                <div class="stat-cell-value" style="font-size:0.86rem;" id="lab-fit-state">良好な汎化バランス</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02: 最新の画像識別・物体検出 OSS モデル別テスト結果
+         ==================================================================== -->
+    <section class="section section-alt" id="vision-oss">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="section-index">02 · Open-Source Vision Benchmarks</div>
+            <h2 class="section-title">最新画像識別・物体検出 OSS モデル毎のテスト結果</h2>
+            <p class="section-desc">
+              ImageNet-1k 教師あり分類、ラベル不要の自己教師あり／ゼロショット（DINOv3・SigLIP 2）、そして MS COCO リアルタイム物体検出（RF-DETR・YOLO26・YOLOv12）の公開ベンチマーク結果をパレート曲線と比較表で検証できます。行または散布図の点をクリックすると詳細仕様が開きます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Benchmark Task Tabs -->
+        <div class="tab-bar" id="vision-tab-bar" role="tablist" aria-label="画像認識ベンチマーク種別">
+          <button type="button" class="tab-btn is-active" role="tab" data-vtab="classification" id="vtab-classification">
+            画像分類（ImageNet-1k Top-1）
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-vtab="ssl" id="vtab-ssl">
+            自己教師あり &amp; ゼロショット（DINOv3 / SigLIP 2）
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-vtab="detection" id="vtab-detection">
+            リアルタイム物体検出（MS COCO · RF-DETR / YOLO26）
+          </button>
+        </div>
+
+        <!-- Filters & Sort -->
+        <div class="toolbar">
+          <div class="chip-bar" id="vision-family-chips" role="group" aria-label="モデル系統フィルター"></div>
+          <div class="toolbar-controls">
+            <label class="sr-only" for="vision-search-input">OSS画像モデルを検索</label>
+            <input
+              class="input-field"
+              id="vision-search-input"
+              type="search"
+              placeholder="モデル名・開発元・ライセンス検索…"
+              style="width:268px;"
+            />
+            <label class="sr-only" for="vision-sort-select">並び替え</label>
+            <select class="select-field" id="vision-sort-select" style="width:185px;">
+              <option value="score_desc">精度が高い順</option>
+              <option value="params_asc">パラメータが軽い順</option>
+              <option value="latency_asc">遅延が速い / 軽量順</option>
+              <option value="year_desc">リリースが新しい順</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Scatter Pareto Plot Panel -->
+        <div class="panel" style="margin-bottom:20px;">
+          <div class="panel-header" style="margin-bottom:10px;">
+            <div>
+              <h3 class="panel-title" id="vision-chart-title">ImageNet-1k Top-1 精度 vs パラメータ数</h3>
+              <p class="panel-subtitle" id="vision-chart-sub"></p>
+            </div>
+          </div>
+          <div class="chart-legend" id="vision-chart-legend"></div>
+          <div class="canvas-frame">
+            <canvas id="vision-scatter-canvas" width="900" height="340" aria-label="OSS画像モデル精度と効率のパレート散布図"></canvas>
+            <div class="chart-tooltip" id="vision-chart-tooltip" role="tooltip"></div>
+          </div>
+        </div>
+
+        <!-- Benchmark Table -->
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead id="vision-table-head"></thead>
+            <tbody id="vision-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Practical Selection Insights -->
+        <div class="vision-insights-grid">
+          <article class="insight-card">
+            <h4>精度最優先の研究・サーバー分類</h4>
+            <p>
+              <strong>EVA-02-L (90.06%, MIT)</strong> や <strong>SigLIP-SO400M (89.41%, Apache 2.0)</strong> が timm 検証済み OSS の最上位。なおクローズド研究上限は CoCa (91.0%)・ViT-G/14 (90.45%) 付近で ImageNet-1k は飽和領域に達しています。
+            </p>
+          </article>
+          <article class="insight-card">
+            <h4>ラベル少量・未知カテゴリ・汎用特徴</h4>
+            <p>
+              <strong>DINOv3 (Meta, 2025)</strong> は 17億枚から教師なしで学習し、蒸留版 ViT-B/16 でも凍結線形プローブ <strong>85.1%</strong>。テキストで即座に分類する用途では多言語・NaFlex 対応の <strong>SigLIP 2 (最大 85.0% ゼロショット)</strong> が標準です。
+            </p>
+          </article>
+          <article class="insight-card">
+            <h4>2026年の物体検出：RF-DETR vs YOLO26</h4>
+            <p>
+              GPU サーバー＆商用自由（Apache 2.0）なら <strong>RF-DETR</strong>（2XL で初のリアルタイム <strong>60.1 AP</strong>、Large 56.5 AP / 6.8ms）。CPU・Raspberry Pi 等の超軽量エッジなら <strong>YOLO26</strong>（2.4M・NMS-Free・CPU最大43%高速化）。セグメンテーション＆オープン語彙には <strong>SAM 3 / Grounding DINO</strong> を前段に組む構成が主流です。
+            </p>
+          </article>
+        </div>
+
+        <p class="source-note">
+          データ出典：CodeSOTA ImageNet-1K 検証記録、PyTorch Image Models (timm)、Roboflow RF-DETR 公式ベンチマーク (NVIDIA T4 TensorRT FP16, Batch 1)、Ultralytics YOLO26 論文＆モデルカード、DINOv3 (arXiv:2508.10104)、SigLIP 2 (2025)、MobileNetV4 (arXiv:2404.10518)。商用利用時はコードと重みのライセンス差異（ConvNeXt V2 の CC-BY-NC、YOLO の AGPL-3.0 等）を必ずご確認ください。
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER: HisatorNotebook (hisator-notebook.com)
+         ==================================================================== -->
+    <aside class="sponsor-band" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div class="sponsor-logo-col">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="68"
+              height="68"
+              alt="HisatorNotebook 公式アプリアイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-tag">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · WINDOWS / ANDROID</p>
+            <h2 class="sponsor-title">論文メモ・LLM 比較・3大 AI CLI・動画学習を、1つのアプリに統合。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・PDF 直接書き込み・広告なし集中動画プレイヤーに加え、
+              <strong>ChatGPT / Gemini / Claude</strong> と <strong>Claude Code / Codex CLI / Antigravity CLI</strong>、さらに CPU / GPU / LLM の性能＆料金比較と 317 資格試験対策まで一体化したオールインワン・ワークスペースです。機械学習の論文整理やモデル比較リサーチの拠点に最適です。
+            </p>
+            <ul class="sponsor-pills">
+              <li>マインドマップ &amp; 4画面分割</li>
+              <li>3大AI API &amp; 3大AI CLI 統合</li>
+              <li>PDF / Office / Markdown 直接編集</li>
+              <li>LLM・GPU 性能比較 &amp; 試験対策</li>
+              <li>広告なし動画学習プレイヤー</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta-col">
+            <a
+              class="btn btn-primary"
+              id="hisator-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトへ ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         SECTION 03: 有名 AI プロバイダーの歴史と進化年表 (2017–2026)
+         ==================================================================== -->
+    <section class="section" id="provider-history">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="section-index">03 · Frontier AI Providers Chronicle</div>
+            <h2 class="section-title">GPT・Gemini・Claude など有名プロバイダーの歴史</h2>
+            <p class="section-desc">
+              2017年の Transformer 誕生から、ChatGPT ブーム、長文脈・推論モデル革命、オープンウェイト勢の躍進、そして 2026年11〜12月の GPT-6.2 / Gemini 4 / Claude Fable 5.2 世代までを追跡。各プロバイダーカードをクリックすると年表を絞り込めます。
+            </p>
+          </div>
+        </div>
+
+        <div class="provider-summary-grid" id="provider-summary-grid"></div>
+
+        <div class="toolbar">
+          <div class="chip-bar" id="timeline-provider-chips" role="group" aria-label="年表プロバイダー絞り込み"></div>
+          <span style="font-size:0.82rem;color:var(--text-muted);" id="timeline-count-label"></span>
+        </div>
+
+        <ol class="timeline-list" id="provider-timeline-list"></ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 04: LLM 性能比較アリーナ・パレート分析・APIコスト試算
+         ==================================================================== -->
+    <section class="section section-alt" id="llm-compare">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="section-index">04 · Frontier &amp; Open-Weight LLM Comparison</div>
+            <h2 class="section-title">主要 AI モデルの性能比較・コスパ分析・API 料金シミュレーター</h2>
+            <p class="section-desc">
+              OpenAI・Google・Anthropic・Meta・DeepSeek・Alibaba・Mistral・xAI の最新モデルを、6領域レーダーチャート・価格対性能パレート図・一覧表・月額コスト試算で多角的に比較できます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Radar Compare + Intelligence vs Price Pareto -->
+        <div class="compare-grid">
+          <!-- Left: 3-Model Head-to-Head Radar -->
+          <div class="panel">
+            <div class="panel-header" style="margin-bottom:12px;">
+              <div>
+                <h3 class="panel-title">直接対決：6領域レーダー比較（最大3モデル）</h3>
+                <p class="panel-subtitle">Agentic / Coding / Reasoning / Multimodal / Knowledge / Math を重ねて比較</p>
+              </div>
+            </div>
+
+            <div class="compare-selectors">
+              <div>
+                <label class="compare-slot-label" for="compare-select-1">
+                  <span class="legend-dot" style="background:var(--accent-primary);"></span>モデル A
+                </label>
+                <select class="select-field" id="compare-select-1"></select>
+              </div>
+              <div>
+                <label class="compare-slot-label" for="compare-select-2">
+                  <span class="legend-dot" style="background:var(--accent-warm);"></span>モデル B
+                </label>
+                <select class="select-field" id="compare-select-2"></select>
+              </div>
+              <div>
+                <label class="compare-slot-label" for="compare-select-3">
+                  <span class="legend-dot" style="background:var(--accent-emerald);"></span>モデル C
+                </label>
+                <select class="select-field" id="compare-select-3"></select>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="llm-radar-canvas" width="480" height="330" aria-label="LLM 6領域レーダー比較チャート"></canvas>
+            </div>
+
+            <div class="compare-stats-grid" id="compare-stats-grid"></div>
+          </div>
+
+          <!-- Right: Score vs Price Pareto Frontier -->
+          <div class="panel">
+            <div class="panel-header" style="margin-bottom:12px;">
+              <div>
+                <h3 class="panel-title">性能 vs API コスト（パレートフロンティア）</h3>
+                <p class="panel-subtitle">左上にあるほど「低価格かつ高性能」。破線上が価格帯別のパレート最適モデルです。</p>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="llm-pareto-canvas" width="560" height="340" aria-label="LLM性能とAPI単価のパレート散布図"></canvas>
+              <div class="chart-tooltip" id="llm-pareto-tooltip" role="tooltip"></div>
+            </div>
+
+            <div class="stat-row" style="margin-top:16px;">
+              <div class="stat-cell">
+                <div class="stat-cell-label">総合スコア首位</div>
+                <div class="stat-cell-value" style="font-size:0.9rem;">Claude Fable 5.2</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-label">最上位帯コスパ王</div>
+                <div class="stat-cell-value" style="font-size:0.9rem;">Gemini 4 Neon</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-label">OW 最安フロンティア</div>
+                <div class="stat-cell-value" style="font-size:0.9rem;">DeepSeek V4.1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LLM Leaderboard Filters & Table -->
+        <div class="toolbar">
+          <div class="chip-bar" id="llm-weight-chips" role="group" aria-label="公開形式フィルター">
+            <button type="button" class="chip-btn is-active" data-wf="all">すべて</button>
+            <button type="button" class="chip-btn" data-wf="closed">商用 API モデル</button>
+            <button type="button" class="chip-btn" data-wf="open">オープンウェイト (Self-host可)</button>
+          </div>
+          <div class="toolbar-controls">
+            <label class="sr-only" for="llm-search-input">LLMモデルを検索</label>
+            <input
+              class="input-field"
+              id="llm-search-input"
+              type="search"
+              placeholder="モデル・プロバイダーを検索…"
+              style="width:220px;"
+            />
+            <label class="sr-only" for="llm-sort-select">LLM並び替え</label>
+            <select class="select-field" id="llm-sort-select" style="width:190px;">
+              <option value="score_desc">総合スコアが高い順</option>
+              <option value="coding_desc">Coding スコア順</option>
+              <option value="reasoning_desc">Reasoning スコア順</option>
+              <option value="elo_desc">Arena Elo が高い順</option>
+              <option value="price_asc">API 単価が安い順</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>モデル / プロバイダー</th>
+                <th>総合 (BenchAlign)</th>
+                <th>Coding</th>
+                <th>Reasoning</th>
+                <th>Agentic</th>
+                <th>Arena Elo</th>
+                <th>入力 / 出力 ($/1M)</th>
+                <th>文脈長</th>
+                <th>提供形態</th>
+              </tr>
+            </thead>
+            <tbody id="llm-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Monthly API Cost Simulator -->
+        <div class="panel" style="margin-top:24px;">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <div>
+              <h3 class="panel-title">月額 API コスト試算シミュレーター</h3>
+              <p class="panel-subtitle">月間の入力・出力トークン量（百万トークン単位）を動かすと、主要モデルの月額料金をリアルタイム比較します。</p>
+            </div>
+          </div>
+
+          <div class="cost-grid">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="control-block">
+                <div class="control-label">
+                  <label for="cost-input-slider">月間 入力トークン量</label>
+                  <span class="mono" id="cost-input-val">30M tokens</span>
+                </div>
+                <input type="range" id="cost-input-slider" min="1" max="200" step="1" value="30" />
+              </div>
+              <div class="control-block">
+                <div class="control-label">
+                  <label for="cost-output-slider">月間 出力トークン量</label>
+                  <span class="mono" id="cost-output-val">10M tokens</span>
+                </div>
+                <input type="range" id="cost-output-slider" min="1" max="100" step="1" value="10" />
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.6;">
+                ※ 標準 API 単価（キャッシュ割引・バッチ半額割引は未適用）での試算です。推論モデルは思考トークンが出力トークンに含まれるため、出力単価の差が月額に大きく響きます。
+              </p>
+            </div>
+
+            <div class="cost-bar-list" id="cost-bar-list"></div>
+          </div>
+        </div>
+
+        <p class="source-note">
+          データ出典：BenchLM 公開リーダーボード（BenchAlign v6.0・2026年12月4日検証スナップショット）、OpenAI / Google DeepMind / Anthropic / Mistral AI / DeepSeek / Alibaba Qwen / Meta / xAI 各社公式モデルカードおよび API 価格表。価格は米ドル（USD / 100万トークン）基準です。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Visitor Counter & Compact HisatorNotebook Sponsor -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h3 style="font-size:1.1rem;margin-bottom:8px;">ML &amp; AI アトラス</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);max-width:54ch;margin-bottom:14px;">
+            機械学習のアルゴリズム体系、最新の画像識別・物体検出 OSS ベンチマーク、そして GPT・Gemini・Claude をはじめとする AI プロバイダーの歴史と性能比較を日本語でわかりやすくまとめたオープンリファレンスサイトです。
+          </p>
+
+          <!-- Compact Footer Sponsor Card -->
+          <div class="footer-mini-sponsor">
+            <img
+              src="./assets/hisator-logo.png"
+              width="40"
+              height="40"
+              alt="HisatorNotebook アイコン"
+              decoding="async"
+            />
+            <div class="footer-mini-sponsor-text">
+              <span class="tag" style="margin-right:6px;">PR</span>
+              <strong>HisatorNotebook</strong> — マインドマップ・PDF・動画・3大AI＆AI CLI・LLM比較を 1 つに。
+            </div>
+            <a
+              class="btn btn-secondary btn-sm"
+              id="hisator-footer-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              公式サイト ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Detailed Visitor Counter Panel -->
+        <div class="footer-visitor-box" aria-label="サイト来客数カウンター">
+          <div class="footer-visitor-head">
+            <span class="footer-visitor-title">来客数カウンター</span>
+            <span class="footer-visitor-status">
+              <span class="visitor-chip-dot" id="visitor-status-dot" aria-hidden="true"></span>
+              <span id="visitor-status-text">集計中...</span>
+            </span>
+          </div>
+          <div class="footer-visitor-metrics">
+            <div class="vc-metric">
+              <div class="vc-metric-label">累計来客数</div>
+              <div class="vc-metric-value" id="footer-visitor-total">------</div>
+            </div>
+            <div class="vc-metric">
+              <div class="vc-metric-label">本日（JST）</div>
+              <div class="vc-metric-value" id="footer-visitor-today">--</div>
+            </div>
+            <div class="vc-metric">
+              <div class="vc-metric-label">あなたの訪問</div>
+              <div class="vc-metric-value" id="footer-visitor-personal">1 回目</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ML &amp; AI アトラス · Published on GitHub Pages</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="#ml-methods">機械学習手法</a>
+          <a href="#vision-oss">画像識別 OSS</a>
+          <a href="#provider-history">AIプロバイダー史</a>
+          <a href="#llm-compare">LLM性能比較</a>
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="detail-modal-title" style="font-size:1.18rem;"></h3>
+          <p id="detail-modal-sub" class="mono" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;"></p>
+        </div>
+        <button type="button" class="modal-close" id="detail-modal-close" aria-label="閉じる">×</button>
+      </div>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Quick Search Modal ("/") -->
+  <div class="modal-backdrop" id="search-modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="サイト内横断検索">
+      <div class="modal-header" style="margin-bottom:12px;">
+        <h3 style="font-size:1.05rem;">サイト内横断検索（手法・画像OSS・LLM）</h3>
+        <button type="button" class="modal-close" id="search-modal-close" aria-label="閉じる">×</button>
+      </div>
+      <label class="sr-only" for="global-search-input">キーワードを入力</label>
+      <input
+        class="input-field"
+        id="global-search-input"
+        type="search"
+        placeholder="キーワード入力（例：DINOv3、YOLO26、Gemini 4、Fable、GBDT、RF-DETR…）"
+      />
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <script src="./js/data-ml.js"></script>
+  <script src="./js/data-vision.js"></script>
+  <script src="./js/data-llm.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/visitor-counter.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
