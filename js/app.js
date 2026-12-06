@@ -223,7 +223,7 @@
       if (countEl) countEl.textContent = `${filtered.length} / ${ML.methods.length} 手法を表示中`;
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">該当する手法が見つかりませんでした。検索語を変更してみてください。</div>`;
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">該当する手法が無い。検索語を変えて検索</div>`;
         return;
       }
 
@@ -489,10 +489,10 @@
       accEl.textContent = acc.toFixed(1) + "%";
 
       const notes = {
-        linear: "線形境界のみ引くため、同心円や XOR のような非線形分布では精度が頭打ちになります。",
-        knn: "k が小さいと局所ノイズに過学習し複雑な島ができ、k を増やすと境界が滑らかになります。",
-        rbf: "RBF カーネルは曲線的な非線形境界を滑らかに分離でき、γ を上げると局所フィットが強まります。",
-        tree: "軸に平行な階段状の分割を行います。深さを増やすと XOR や同心円も階段で近似できます。"
+        linear: "直線の境界しか引けず、同心円や XOR のような非線形の分布では精度が頭打ちになる",
+        knn: "k が小さいと局所ノイズに過学習して複雑な島ができ、k を増やすと境界が滑らかになる",
+        rbf: "RBF カーネルは曲線の非線形境界で滑らかに分離でき、γ を上げると局所への当てはまりが強まる",
+        tree: "軸に平行な階段状に分割する。深さを増やすと XOR や同心円も階段で近似できる"
       };
       noteEl.textContent = notes[mt];
     }
@@ -1430,7 +1430,7 @@
       const term = q.trim().toLowerCase();
       const matched = term ? index.filter((item) => item.keywords.includes(term)).slice(0, 14) : index.slice(0, 10);
       if (!matched.length) {
-        resultsEl.innerHTML = `<p style="font-size:0.86rem;color:var(--text-muted);text-align:center;padding:18px 0;">該当する項目がありません。</p>`;
+        resultsEl.innerHTML = `<p style="font-size:0.86rem;color:var(--text-muted);text-align:center;padding:18px 0;">該当する項目が無い</p>`;
         return;
       }
       resultsEl.innerHTML = matched

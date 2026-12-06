@@ -92,8 +92,8 @@
           <div class="hero-kicker">Machine Learning · Computer Vision · Frontier LLMs</div>
           <h1 class="hero-title">機械学習の体系、最新画像OSS検証、主要AIプロバイダーの進化と性能を一望する。</h1>
           <p class="hero-lead">
-            古典的な教師あり・教師なし学習から自己教師あり表現・RLVR 強化学習までを触って理解し、
-            ImageNet-1k・DINOv3・SigLIP 2・RF-DETR / YOLO26 の実測テスト結果、さらに OpenAI・Google・Anthropic・Meta・DeepSeek・Qwen・Mistral・xAI の歴史と最新ベンチマーク・APIコストを横断比較できる技術アルマナックです。
+            教師あり・教師なし学習から自己教師あり表現・RLVR 強化学習までを動かして理解し、
+            ImageNet-1k・DINOv3・SigLIP 2・RF-DETR / YOLO26 の公開ベンチマーク結果と、OpenAI・Google・Anthropic・Meta・DeepSeek・Qwen・Mistral・xAI の歴史・ベンチマーク・API 料金を横断比較する
           </p>
 
           <div class="hero-cta-row">
@@ -183,7 +183,7 @@
             <div class="section-index">01 · Machine Learning Taxonomy &amp; Lab</div>
             <h2 class="section-title">機械学習の様々な手法とインタラクティブ実験ラボ</h2>
             <p class="section-desc">
-              表形式データの勾配ブースティングから、自己教師あり視覚学習（DINOv3 / SigLIP 2）、Transformer / MoE、推論強化学習（RLVR / GRPO）まで全18手法を体系化。各カードをクリックすると強み・弱み・実務適用例を確認できます。
+              表形式データの勾配ブースティングから、自己教師あり視覚学習（DINOv3 / SigLIP 2）、Transformer / MoE、推論強化学習（RLVR / GRPO）まで全18手法を体系化。各カードをクリックすると強み・弱み・実務での使い道を表示
             </p>
           </div>
         </div>
@@ -331,7 +331,7 @@
             <div class="section-index">02 · Open-Source Vision Benchmarks</div>
             <h2 class="section-title">最新画像識別・物体検出 OSS モデル毎のテスト結果</h2>
             <p class="section-desc">
-              ImageNet-1k 教師あり分類、ラベル不要の自己教師あり／ゼロショット（DINOv3・SigLIP 2）、そして MS COCO リアルタイム物体検出（RF-DETR・YOLO26・YOLOv12）の公開ベンチマーク結果をパレート曲線と比較表で検証できます。行または散布図の点をクリックすると詳細仕様が開きます。
+              ImageNet-1k 教師あり分類、ラベル不要の自己教師あり／ゼロショット（DINOv3・SigLIP 2）、そして MS COCO リアルタイム物体検出（RF-DETR・YOLO26・YOLOv12）の公開ベンチマーク結果をパレート曲線と比較表で比べる。行か散布図の点をクリックすると詳細を表示
             </p>
           </div>
         </div>
@@ -399,25 +399,25 @@
           <article class="insight-card">
             <h4>精度最優先の研究・サーバー分類</h4>
             <p>
-              <strong>EVA-02-L (90.06%, MIT)</strong> や <strong>SigLIP-SO400M (89.41%, Apache 2.0)</strong> が timm 検証済み OSS の最上位。なおクローズド研究上限は CoCa (91.0%)・ViT-G/14 (90.45%) 付近で ImageNet-1k は飽和領域に達しています。
+              <strong>EVA-02-L (90.06%, MIT)</strong> や <strong>SigLIP-SO400M (89.41%, Apache 2.0)</strong> が timm 検証済み OSS の最上位。なおクローズド研究上限は CoCa (91.0%)・ViT-G/14 (90.45%) 付近で、ImageNet-1k は飽和に近い。
             </p>
           </article>
           <article class="insight-card">
             <h4>ラベル少量・未知カテゴリ・汎用特徴</h4>
             <p>
-              <strong>DINOv3 (Meta, 2025)</strong> は 17億枚から教師なしで学習し、蒸留版 ViT-B/16 でも凍結線形プローブ <strong>85.1%</strong>。テキストで即座に分類する用途では多言語・NaFlex 対応の <strong>SigLIP 2 (最大 85.0% ゼロショット)</strong> が標準です。
+              <strong>DINOv3 (Meta, 2025)</strong> は 17億枚から教師なしで学習し、蒸留版 ViT-B/16 でも凍結線形プローブ <strong>85.1%</strong>。テキストで即座に分類する用途では多言語・NaFlex 対応の <strong>SigLIP 2 (最大 85.0% ゼロショット)</strong> が標準。
             </p>
           </article>
           <article class="insight-card">
             <h4>2026年の物体検出：RF-DETR vs YOLO26</h4>
             <p>
-              GPU サーバー＆商用自由（Apache 2.0）なら <strong>RF-DETR</strong>（2XL で初のリアルタイム <strong>60.1 AP</strong>、Large 56.5 AP / 6.8ms）。CPU・Raspberry Pi 等の超軽量エッジなら <strong>YOLO26</strong>（2.4M・NMS-Free・CPU最大43%高速化）。セグメンテーション＆オープン語彙には <strong>SAM 3 / Grounding DINO</strong> を前段に組む構成が主流です。
+              GPU サーバー＆商用自由（Apache 2.0）なら <strong>RF-DETR</strong>（2XL で初のリアルタイム <strong>60.1 AP</strong>、Large 56.5 AP / 6.8ms）。CPU・Raspberry Pi 等の超軽量エッジなら <strong>YOLO26</strong>（2.4M・NMS-Free・CPU最大43%高速化）。セグメンテーション＆オープン語彙には <strong>SAM 3 / Grounding DINO</strong> を前段に組む構成が主流。
             </p>
           </article>
         </div>
 
         <p class="source-note">
-          データ出典：CodeSOTA ImageNet-1K 検証記録、PyTorch Image Models (timm)、Roboflow RF-DETR 公式ベンチマーク (NVIDIA T4 TensorRT FP16, Batch 1)、Ultralytics YOLO26 論文＆モデルカード、DINOv3 (arXiv:2508.10104)、SigLIP 2 (2025)、MobileNetV4 (arXiv:2404.10518)。商用利用時はコードと重みのライセンス差異（ConvNeXt V2 の CC-BY-NC、YOLO の AGPL-3.0 等）を必ずご確認ください。
+          データ出典：CodeSOTA ImageNet-1K 検証記録、PyTorch Image Models (timm)、Roboflow RF-DETR 公式ベンチマーク (NVIDIA T4 TensorRT FP16, Batch 1)、Ultralytics YOLO26 論文＆モデルカード、DINOv3 (arXiv:2508.10104)、SigLIP 2 (2025)、MobileNetV4 (arXiv:2404.10518)。商用利用時はコードと重みのライセンス差異（ConvNeXt V2 の CC-BY-NC、YOLO の AGPL-3.0 等）を確認すること。
         </p>
       </div>
     </section>
@@ -432,7 +432,7 @@
             <div class="section-index">03 · Frontier AI Providers Chronicle</div>
             <h2 class="section-title">GPT・Gemini・Claude など有名プロバイダーの歴史</h2>
             <p class="section-desc">
-              2017年の Transformer 誕生から、ChatGPT ブーム、長文脈・推論モデル革命、オープンウェイト勢の躍進、そして 2026年11〜12月の GPT-6.2 / Gemini 4 / Claude Fable 5.2 世代までを追跡。各プロバイダーカードをクリックすると年表を絞り込めます。
+              2017年の Transformer 誕生から、ChatGPT ブーム、長文脈・推論モデル革命、オープンウェイト勢の躍進、そして 2026年11〜12月の GPT-6.2 / Gemini 4 / Claude Fable 5.2 世代までを追跡。各プロバイダーのカードをクリックすると年表を絞り込める
             </p>
           </div>
         </div>
@@ -615,7 +615,7 @@
         </div>
 
         <p class="source-note">
-          データ出典：BenchLM 公開リーダーボード（BenchAlign v6.0・2026年12月4日検証スナップショット）、OpenAI / Google DeepMind / Anthropic / Mistral AI / DeepSeek / Alibaba Qwen / Meta / xAI 各社公式モデルカードおよび API 価格表。価格は米ドル（USD / 100万トークン）基準です。
+          データ出典：BenchLM 公開リーダーボード（BenchAlign v6.0・2026年12月4日検証スナップショット）、OpenAI / Google DeepMind / Anthropic / Mistral AI / DeepSeek / Alibaba Qwen / Meta / xAI 各社公式モデルカードおよび API 価格表。価格は米ドル（USD / 100万トークン）。
         </p>
       </div>
     </section>
@@ -628,7 +628,7 @@
         <div>
           <h3 style="font-size:1.1rem;margin-bottom:8px;">ML &amp; AI アトラス</h3>
           <p style="font-size:0.86rem;color:var(--text-secondary);max-width:54ch;margin-bottom:14px;">
-            機械学習のアルゴリズム体系、最新の画像識別・物体検出 OSS ベンチマーク、そして GPT・Gemini・Claude をはじめとする AI プロバイダーの歴史と性能比較を日本語でわかりやすくまとめたオープンリファレンスサイトです。
+            機械学習のアルゴリズム体系、画像識別・物体検出 OSS のベンチマーク、GPT・Gemini・Claude など AI プロバイダーの歴史と性能比較を日本語でまとめたリファレンス
           </p>
 
           <!-- Compact Footer Sponsor Card -->
