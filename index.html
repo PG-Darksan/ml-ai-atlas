@@ -222,7 +222,7 @@
             <div class="panel-header">
               <div>
                 <h3 class="panel-title">実験ラボ A：分類アルゴリズムの決定境界シミュレーター</h3>
-                <p class="panel-subtitle">データ分布と手法・ハイパーパラメータを変えて、線形と非線形モデルの違いを体感できます。</p>
+                <p class="panel-subtitle">データ分布と手法・ハイパーパラメータを変えて、線形と非線形モデルの違いを比較</p>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="lab-regen-btn">データ再生成</button>
             </div>
@@ -277,7 +277,7 @@
             <div class="panel-header">
               <div>
                 <h3 class="panel-title">実験ラボ B：過学習と正則化（バイアス・バリアンス）</h3>
-                <p class="panel-subtitle">多項式次数を上げると訓練誤差は下がる一方、テスト誤差が悪化。L2 正則化 (λ) で過学習を抑える効果を可視化します。</p>
+                <p class="panel-subtitle">多項式次数を上げると訓練誤差は下がり、テスト誤差は悪化。L2 正則化 (λ) による過学習抑制を可視化</p>
               </div>
             </div>
 
@@ -458,7 +458,7 @@
             <div class="section-index">04 · Frontier &amp; Open-Weight LLM Comparison</div>
             <h2 class="section-title">主要 AI モデルの性能比較・コスパ分析・API 料金シミュレーター</h2>
             <p class="section-desc">
-              OpenAI・Google・Anthropic・Meta・DeepSeek・Alibaba・Mistral・xAI の最新モデルを、6領域レーダーチャート・価格対性能パレート図・一覧表・月額コスト試算で多角的に比較できます。
+              OpenAI・Google・Anthropic・Meta・DeepSeek・Alibaba・Mistral・xAI の最新モデルを、6領域レーダーチャート・価格対性能パレート図・一覧表・月額コスト試算で比較
             </p>
           </div>
         </div>
@@ -507,7 +507,7 @@
             <div class="panel-header" style="margin-bottom:12px;">
               <div>
                 <h3 class="panel-title">性能 vs API コスト（パレートフロンティア）</h3>
-                <p class="panel-subtitle">左上にあるほど「低価格かつ高性能」。破線上が価格帯別のパレート最適モデルです。</p>
+                <p class="panel-subtitle">左上ほど低価格かつ高性能。破線上が価格帯別のパレート最適モデル</p>
               </div>
             </div>
 
@@ -585,7 +585,7 @@
           <div class="panel-header" style="margin-bottom:8px;">
             <div>
               <h3 class="panel-title">月額 API コスト試算シミュレーター</h3>
-              <p class="panel-subtitle">月間の入力・出力トークン量（百万トークン単位）を動かすと、主要モデルの月額料金をリアルタイム比較します。</p>
+              <p class="panel-subtitle">月間の入力・出力トークン量（百万トークン単位）を動かして主要モデルの月額料金を比較</p>
             </div>
           </div>
 
@@ -606,7 +606,7 @@
                 <input type="range" id="cost-output-slider" min="1" max="100" step="1" value="10" />
               </div>
               <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.6;">
-                ※ 標準 API 単価（キャッシュ割引・バッチ半額割引は未適用）での試算です。推論モデルは思考トークンが出力トークンに含まれるため、出力単価の差が月額に大きく響きます。
+                ※ 標準 API 単価（キャッシュ割引・バッチ半額割引は未適用）での試算。推論モデルは思考トークンが出力トークンに含まれるため、出力単価の差が月額に大きく影響する。
               </p>
             </div>
 

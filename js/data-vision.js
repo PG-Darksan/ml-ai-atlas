@@ -19,7 +19,7 @@ window.VISION_DATA = (function () {
       year: 2023,
       license: "MIT",
       pretraining: "MIM (EVA-CLIP 特徴再構成) + IN-22k",
-      note: "公開 OSS 画像分類モデルの最高峰。timm 公式検証済みで 304M パラメータながら 90% 超を達成。",
+      note: "公開 OSS 画像分類モデルの最高峰。timm 公式検証済み、304M パラメータで 90% 超",
       bestFor: "精度最優先の研究・オフラインバッチ分類"
     },
     {
@@ -33,7 +33,7 @@ window.VISION_DATA = (function () {
       year: 2023,
       license: "MIT",
       pretraining: "MIM (CLIP) + IN-22k",
-      note: "10億パラメータ級の巨大 ViT バックボーン。高解像度視覚タスクの転移学習基盤として著名。",
+      note: "10億パラメータ級の巨大 ViT バックボーン。高解像度視覚タスクの転移学習基盤として著名",
       bestFor: "大規模サーバーでの最高精度転移学習"
     },
     {
@@ -47,7 +47,7 @@ window.VISION_DATA = (function () {
       year: 2023,
       license: "MIT",
       pretraining: "DCNv3 大規模事前学習",
-      note: "Deformable Convolution v3 を中核とした大規模 CNN。純畳み込み系で 89.6% に到達。",
+      note: "Deformable Convolution v3 を中核とした大規模 CNN。純畳み込み系で 89.6%",
       bestFor: "高解像度物体検出・密予測の CNN 基盤"
     },
     {
@@ -61,7 +61,7 @@ window.VISION_DATA = (function () {
       year: 2024,
       license: "Apache 2.0",
       pretraining: "WebLI 対照学習 + IN-1k 微調整",
-      note: "Shape-Optimized ViT (400M)。商用利用しやすい Apache 2.0 で VLM 視覚エンコーダとしても定番。",
+      note: "Shape-Optimized ViT (400M)。商用利用しやすい Apache 2.0 で、VLM 視覚エンコーダの定番",
       bestFor: "商用プロダクトの高精度分類＆マルチモーダル基盤"
     },
     {
@@ -75,7 +75,7 @@ window.VISION_DATA = (function () {
       year: 2023,
       license: "MIT / 重み CC-BY-NC",
       pretraining: "FCMAE 自己教師あり + IN-22k",
-      note: "完全畳み込み MAE と GRN 層を導入。純粋 CNN で Transformer 世代の精度を実現。",
+      note: "完全畳み込み MAE と GRN 層を導入し、純粋 CNN で Transformer 世代の精度を実現",
       bestFor: "CNN 推論パイプラインでの高精度分類（ライセンス要確認）"
     },
     {
@@ -89,7 +89,7 @@ window.VISION_DATA = (function () {
       year: 2023,
       license: "MIT",
       pretraining: "LAION-2B 対照学習 + IN-1k FT",
-      note: "完全オープンな LAION-2B 事前学習モデル。224px 解像度のまま 88.6% を記録。",
+      note: "完全オープンな LAION-2B 事前学習モデル。224px のまま 88.6%",
       bestFor: "オープンデータ由来の高精度ベースライン"
     },
     {
@@ -103,7 +103,7 @@ window.VISION_DATA = (function () {
       year: 2023,
       license: "MIT",
       pretraining: "LAION-2B 対照学習 + IN-1k FT",
-      note: "OpenCLIP で大規模対照学習された CNN。商用利用可能な MIT ライセンスで高解像度耐性も高い。",
+      note: "OpenCLIP で大規模対照学習された CNN。商用利用可能な MIT ライセンスで高解像度耐性も高い",
       bestFor: "商用利用可能な高精度 CNN バックボーン"
     },
     {
@@ -117,7 +117,7 @@ window.VISION_DATA = (function () {
       year: 2021,
       license: "MIT",
       pretraining: "ImageNet-22k 教師あり",
-      note: "シフトウィンドウ注意により計算量を解像度に対して線形化。検出・セグメンテーションへの再利用性が高い。",
+      note: "シフトウィンドウ注意で計算量を解像度に対して線形化。検出・セグメンテーションへの再利用性が高い",
       bestFor: "高解像度画像の階層的特徴抽出"
     },
     {
@@ -131,7 +131,7 @@ window.VISION_DATA = (function () {
       year: 2024,
       license: "Apache 2.0",
       pretraining: "UIB + Mobile MQA + 新蒸留レシピ",
-      note: "37.7M の軽量サイズと Pixel 8 EdgeTPU 3.8ms でありながら蒸留併用で 87.0% に到達する驚異の効率。",
+      note: "37.7M の軽量サイズと Pixel 8 EdgeTPU 3.8ms で、蒸留併用で 87.0% に到達する高効率モデル",
       bestFor: "スマホ NPU / EdgeTPU / モバイル最高精度"
     },
     {
@@ -145,7 +145,7 @@ window.VISION_DATA = (function () {
       year: 2021,
       license: "Apache 2.0",
       pretraining: "Progressive Learning (IN-21k)",
-      note: "段階的解像度拡大と Fused-MBConv により学習速度を大幅改善。今も中規模ファインチューンで根強い定番。",
+      note: "段階的解像度拡大と Fused-MBConv で学習速度を大幅改善。中規模ファインチューンの定番",
       bestFor: "中小データセットでの安定した転移学習"
     },
     {
@@ -159,7 +159,7 @@ window.VISION_DATA = (function () {
       year: 2021,
       license: "Apache 2.0",
       pretraining: "ImageNet-1k のみ + CNN 蒸留トークン",
-      note: "巨大データなしで ViT を高精度学習できることを実証した歴史的マイルストーン。",
+      note: "巨大データなしで ViT を高精度学習できることを実証した歴史的マイルストーン",
       bestFor: "標準的な中規模 ViT ベースライン"
     },
     {
@@ -173,7 +173,7 @@ window.VISION_DATA = (function () {
       year: 2023,
       license: "MIT / 重み CC-BY-NC",
       pretraining: "FCMAE + IN-1k",
-      note: "ResNet-50 相当の 28.6M パラメータで +6.8pt 以上の飛躍を達成する軽量モダン CNN。",
+      note: "ResNet-50 相当の 28.6M パラメータで +6.8pt 以上を達成する軽量モダン CNN",
       bestFor: "軽量 GPU・高速ファインチューニング"
     },
     {
@@ -187,7 +187,7 @@ window.VISION_DATA = (function () {
       year: 2020,
       license: "Apache 2.0",
       pretraining: "ImageNet-21k 教師あり",
-      note: "画像パッチ列を純粋 Transformer で分類した原点モデル。現代のあらゆる視覚基盤の基準器。",
+      note: "画像パッチ列を純粋 Transformer で分類した原点モデル。現代の視覚基盤の基準",
       bestFor: "研究比較・標準ベースライン"
     },
     {
@@ -201,7 +201,7 @@ window.VISION_DATA = (function () {
       year: 2021,
       license: "Apache 2.0",
       pretraining: "IN-1k (LAMB + Mixup + CutMix)",
-      note: "2015年の ResNet-50 構造のまま学習レシピ刷新だけで +4.2pt 向上させた有名な検証結果。",
+      note: "2015年の ResNet-50 構造のまま学習レシピ刷新だけで +4.2pt 向上させた検証結果",
       bestFor: "学習手法の効果検証・既存パイプライン延命"
     },
     {
@@ -215,7 +215,7 @@ window.VISION_DATA = (function () {
       year: 2026,
       license: "AGPL-3.0 / 商用有償",
       pretraining: "ImageNet-1k 教師あり (Top-5: 95.0%)",
-      note: "2026年登場の YOLO26 分類ライン最上位。検出・セグメンテーションと同一 API で ONNX/TensorRT/CoreML 出力可能。",
+      note: "2026年登場の YOLO26 分類ライン最上位。検出・セグメンテーションと同一 API で ONNX/TensorRT/CoreML 出力可能",
       bestFor: "エッジ一括デプロイ・高速カスタム分類器"
     },
     {
@@ -229,7 +229,7 @@ window.VISION_DATA = (function () {
       year: 2015,
       license: "MIT",
       pretraining: "ImageNet-1k 教師あり",
-      note: "残差接続（Skip Connection）で深層学習の勾配消失を打破した不朽の基準モデル。",
+      note: "残差接続（Skip Connection）で深層学習の勾配消失を打破した基準モデル",
       bestFor: "教育・歴史的比較基準"
     },
     {
@@ -243,7 +243,7 @@ window.VISION_DATA = (function () {
       year: 2024,
       license: "Apache 2.0",
       pretraining: "2段階 NAS (0.2G MACs)",
-      note: "わずか 3.8M パラメータ、Pixel 6 CPU 上で 2.4ms 動作。超省電力モバイル・組込み向けのパレート最適解。",
+      note: "3.8M パラメータ、Pixel 6 CPU 上で 2.4ms。省電力モバイル・組込み向けのパレート最適解",
       bestFor: "スマホ CPU / 超低消費電力エッジ端末"
     },
     {
@@ -257,7 +257,7 @@ window.VISION_DATA = (function () {
       year: 2026,
       license: "AGPL-3.0 / 商用有償",
       pretraining: "ImageNet-1k 教師あり (Top-5: 90.1%)",
-      note: "2.8M の超軽量モデル。Raspberry Pi や CPU エッジでも高速推論でき、プロトタイプ開発が非常に容易。",
+      note: "2.8M の超軽量モデル。Raspberry Pi や CPU エッジでも高速推論でき、プロトタイプ開発が容易",
       bestFor: "Raspberry Pi / 超軽量エッジ分類"
     }
   ];
@@ -275,7 +275,7 @@ window.VISION_DATA = (function () {
       resolution: "256px / 任意高解像度",
       year: 2025,
       license: "DINOv3 License",
-      highlight: "17億枚のラベル無し画像で学習。Gram Anchoring により高解像度密特徴の崩壊を防ぎ、ImageNet-C 頑健性や深度・セグメンテーションで圧倒的 SOTA。"
+      highlight: "17億枚のラベル無し画像で学習。Gram Anchoring で高解像度密特徴の崩壊を防ぎ、ImageNet-C 頑健性や深度・セグメンテーションで SOTA"
     },
     {
       id: "dinov3-vitb16",
@@ -288,7 +288,7 @@ window.VISION_DATA = (function () {
       resolution: "224px",
       year: 2025,
       license: "DINOv3 License",
-      highlight: "7B 教師から多生徒蒸留で圧縮。推論 FLOPs を約 1/80 に抑えつつ教師精度の 98.7%（85.1%）を維持し、DINOv2 (83.5%) を大きく上回る。"
+      highlight: "7B 教師から多生徒蒸留で圧縮。推論 FLOPs を約 1/80 に抑えつつ教師精度の 98.7%（85.1%）を維持し、DINOv2 (83.5%) を上回る"
     },
     {
       id: "siglip2-vitg",
@@ -301,7 +301,7 @@ window.VISION_DATA = (function () {
       resolution: "384px",
       year: 2025,
       license: "Apache 2.0",
-      highlight: "再学習ゼロのテキスト照合だけで 85.0% に到達。多言語検索（XM3600）・キャプション学習・バイアス低減を統合した 2025–2026 年の標準視覚塔。"
+      highlight: "再学習なしのテキスト照合だけで 85.0%。多言語検索（XM3600）・キャプション学習・バイアス低減を統合した 2025–2026 年の標準視覚塔"
     },
     {
       id: "siglip2-so400m-512",
@@ -314,7 +314,7 @@ window.VISION_DATA = (function () {
       resolution: "512px / NaFlex",
       year: 2025,
       license: "Apache 2.0",
-      highlight: "実用バランス最強の 400M モデル。NaFlex 版は画像の縦横比を崩さず処理でき、文書 OCR・図表読解・マルチモーダル LLM 統合に最適。"
+      highlight: "実用バランスに優れた 400M モデル。NaFlex 版は縦横比を崩さず処理でき、文書 OCR・図表読解・マルチモーダル LLM 統合に向く"
     },
     {
       id: "dinov2-vitb14",
