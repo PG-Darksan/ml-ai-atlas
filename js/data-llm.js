@@ -257,7 +257,7 @@ window.LLM_DATA = (function () {
       year: 2026,
       provider: "meta",
       title: "Meta Muse Spark Open (816B-A42B) & Muse Wonder 展開",
-      desc: "Llama 4 以降の次世代系列 Muse を本格展開。オープンウェイト版 Spark Open（816B/活性42B）と API 最上位 Muse Wonder Full が登場"
+      desc: "Llama 4 以降の次世代系列 Muse を本格展開。オープンウェイト版 Spark Open（816B/活性42B）と API 向けの Muse Wonder が登場（上位の Wonder Full は Muse Code 向け）"
     },
     {
       date: "2026.10",
