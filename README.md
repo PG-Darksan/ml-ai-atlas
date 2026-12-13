@@ -2,7 +2,7 @@
 
 機械学習の様々な手法、最新の画像識別・物体検出 OSS モデル毎のテスト結果、そして GPT・Gemini・Claude などの有名 AI プロバイダーの歴史と性能比較を行えるインタラクティブ Web サイトです。
 
-- **公開 URL（GitHub Pages）**: https://pg-darksan.github.io/ml-ai-atlas/
+- **公開 URL（GitHub Pages）**: https://ml-ai-atlas.hisator-notebook.com/
 - **構成**: 純粋 HTML / CSS / JavaScript（ビルド不要・静的ホスティング対応）
 
 ## 主な機能
